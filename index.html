@@ -2,6 +2,20 @@
 layout: default
 ---
 <section class="home">
+  <section class="prose projects" id="projects" style="margin-bottom: 4rem">
+    <h2>Projects</h2>
+    <p><strong>Paper Trading on Polymarket</strong> · Dec 2026<br>
+      Predicting whether Polymarket questions resolve Yes a week before they close, and comparing against the market's own price.<br>
+      <em>Result:</em> Edges the market on accuracy (0.893 vs 0.881), but the market's price is still the better forecast by Brier score (0.081 vs 0.086).<br>
+      Python · pandas · scikit-learn · Streamlit<br>
+      <a href="{{ '/essays/paper-trading/' | relative_url }}">Write-up</a> · <a href="https://github.com/yunweiliang/paper_trading">Code</a> · <a href="https://github.com/yunweiliang/paper_trading/tree/main/dashboard">Dashboard</a></p>
+    <p><strong>Timshel</strong> · Oct 2026<br>
+      Using Claude to map East of Eden as a graph of significant events, then asking what would have to change for Cal never to tell Aron about their mother.<br>
+      <em>Result:</em> A 10-event timeline and a non-linear event graph of the plot, built from events the model proposed and I graded by hand.<br>
+      Python · Claude Opus 5.5<br>
+      <a href="#timshel">Write-up</a> · <a href="https://github.com/yunweiliang/east_of_eden">Code</a></p>
+  </section>
+
   <article class="essay" id="timshel">
     <header class="essay-header">
       <h1>Timshel</h1>
