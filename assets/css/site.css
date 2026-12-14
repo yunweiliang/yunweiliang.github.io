@@ -51,14 +51,14 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--serif);
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
   line-height: 1.7;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 @media (max-width: 40rem) {
-  body { font-size: 1.0625rem; line-height: 1.65; }
+  body { font-size: 1rem; line-height: 1.65; }
 }
 
 a {
