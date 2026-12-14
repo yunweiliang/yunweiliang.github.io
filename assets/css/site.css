@@ -214,7 +214,7 @@ pre { overflow-x: auto; padding: 1rem; background: var(--notice-bg); border-radi
 
 .subtitle {
   margin: 0 0 1rem;
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
   color: var(--muted);
   line-height: 1.45;
 }
