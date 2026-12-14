@@ -428,3 +428,26 @@ a.footnote {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 html { scroll-behavior: smooth; }
+
+/* ---------- Projects (home page) ---------- */
+/* Main text on the left, date, tools and links in a slim margin column. */
+.projects {
+  position: relative; left: 50%; transform: translateX(-50%);
+  width: min(60rem, calc(100vw - 2.5rem));
+  margin: 4rem 0 6rem;
+}
+.project { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; margin-bottom: 5rem; }
+.project-main { flex: 999 1 32rem; min-width: 0; }
+.project-main h2 {
+  margin: 0 0 0.75rem; font-size: 2.25rem; line-height: 1.1;
+  font-weight: 400; font-style: italic;
+}
+.project-main h2 a { color: var(--text); text-decoration: none; }
+.project-main h2 a:hover { color: var(--accent); }
+.project-main p { margin: 0; }
+.project-notes {
+  flex: 1 1 13rem; padding-top: 0.6rem; border-top: 1px solid var(--accent);
+  font-family: var(--sans); font-size: 0.8125rem; line-height: 1.6; color: var(--muted);
+}
+.project-notes p { margin: 0 0 0.4rem; }
+.project-notes .project-date { color: var(--text); }
