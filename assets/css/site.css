@@ -8,7 +8,6 @@
   --notice-bg: #edede8;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --measure: 38rem;
   --frame: 54rem; /* every page: top bar, content and footer */
   color-scheme: light;
 }
@@ -164,8 +163,6 @@ main {
 }
 
 main { flex: 1 0 auto; width: 100%; }
-/* Essay text keeps its reading width on the left of the frame. */
-main > :not(.home) { max-width: var(--measure); }
 
 .site-footer {
   width: 100%;
@@ -444,7 +441,7 @@ html { scroll-behavior: smooth; }
 .project-notes p { margin: 0 0 0.4rem; }
 .project-notes .project-date { color: var(--text); }
 @media (min-width: 60rem) {
-  .project { display: grid; grid-template-columns: minmax(0, var(--measure)) 1fr; gap: 0 4rem; align-items: start; }
+  .project { display: grid; grid-template-columns: minmax(0, 1fr) 12rem; gap: 0 4rem; align-items: start; }
   .project-notes { margin-top: 0; }
 }
 
