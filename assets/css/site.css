@@ -423,23 +423,26 @@ a.footnote {
 html { scroll-behavior: smooth; }
 
 /* ---------- Projects (home page) ---------- */
-/* One column, the same width as the essay pages. */
-.projects { margin: 3rem 0 5rem; }
-.project { padding-top: 2rem; margin-bottom: 2.5rem; border-top: 1px solid var(--faint); }
-.project:first-child { border-top: 0; padding-top: 0; }
+/* Design 3, margin notes: title and text in the same column as the essays; date, tools and links
+   in a slim note to the right of the column when the screen has room, under the text when not. */
+.projects { margin: 4rem 0 6rem; }
+.project { position: relative; margin-bottom: 5rem; }
 .project-main h2 {
-  margin: 0 0 0.6rem; font-size: 1.875rem; line-height: 1.15;
+  margin: 0 0 0.75rem; font-size: 2.25rem; line-height: 1.1;
   font-weight: 400; font-style: italic;
 }
 .project-main h2 a { color: var(--text); text-decoration: none; }
 .project-main h2 a:hover { color: var(--accent); }
 .project-main p { margin: 0; }
 .project-notes {
-  display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.75rem;
+  margin-top: 1.5rem; padding-top: 0.6rem; border-top: 1px solid var(--accent);
   font-family: var(--serif); font-size: 0.9375rem; line-height: 1.6; color: var(--muted);
 }
-.project-notes p { margin: 0; }
+.project-notes p { margin: 0 0 0.4rem; }
 .project-notes .project-date { color: var(--text); }
+@media (min-width: 66rem) {
+  .project-notes { position: absolute; top: 0; left: calc(100% + 3.5rem); width: 12rem; margin-top: 0; }
+}
 
 /* ---------- Tables ---------- */
 .prose table {
