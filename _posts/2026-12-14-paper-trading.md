@@ -11,7 +11,7 @@ Modeling binary prediction market results and judging whether the crowd-sourced 
 
 Standing seven days before a market closes, I want to see if I can beat the crowd-sourced market price. Polymarket is lightly regulated and accepts small bets, so a significant portion of the people using it bet on feeling. That could make it easier to beat than a stock market, where most of the trading is done by professionals.
 
-I restricted this exercise to markets with binary outcomes, plus multiple-choice markets with negative risk (more on those below). Continuous markets can come later.
+I restricted this exercise to markets with binary outcomes, plus multiple-choice markets with negative risk. Continuous markets can come later.
 
 Each "Yes" share on a question like *"Will X happen by December 31?"* is matched by an equivalent "No" share held by another person. The share price (0 to 1) works like the crowd's probability that the answer is Yes.
 
