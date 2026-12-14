@@ -5,7 +5,7 @@ date: 2026-12-14
 toc: false
 ---
 
-Modeling binary prediction market results, and judging whether the crowd-sourced market price is a hard baseline to beat.
+Modeling binary prediction market results and judging whether the crowd-sourced market price is a hard baseline to beat.
 
 **GitHub:** [github.com/yunweiliang/paper_trading](https://github.com/yunweiliang/paper_trading)
 
