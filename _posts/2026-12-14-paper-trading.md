@@ -103,7 +103,7 @@ Only 17% of test markets resolved Yes, so always guessing No is already 82.7% ac
 | With `log_volume` | 0.883 | 0.2920 | 0.0864 |
 | Without it | 0.881 | 0.2919 | 0.0863 |
 
-In short, logistic regression did not beat the market price as a forecast.
+Logistic regression did not beat the market price as a forecast.
 
 ## Next
 
