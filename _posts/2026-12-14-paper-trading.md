@@ -1,15 +1,17 @@
 ---
 layout: essay
 title: Paper Trading on Polymarket
-subtitle: Modeling binary prediction market results, and judging whether the crowd-sourced market price is a hard baseline to beat.
 date: 2026-12-14
+toc: false
 ---
+
+Modeling binary prediction market results and judging whether the crowd-sourced market price is a hard baseline to beat.
 
 **GitHub:** [github.com/yunweiliang/paper_trading](https://github.com/yunweiliang/paper_trading)
 
 Standing seven days before a market closes, I want to see if I can beat the crowd-sourced market price. Polymarket is lightly regulated and accepts small bets, so a significant portion of the people using it bet on feeling. That could make it easier to beat than a stock market, where most of the trading is done by professionals.
 
-I restricted this exercise to markets with binary outcomes, plus multiple-choice markets with negative risk (more on those below). Continuous markets can come later.
+I restricted this exercise to markets with binary outcomes, plus multiple-choice markets with negative risk. Continuous markets can come later.
 
 Each "Yes" share on a question like *"Will X happen by December 31?"* is matched by an equivalent "No" share held by another person. The share price (0 to 1) works like the crowd's probability that the answer is Yes.
 
@@ -17,14 +19,14 @@ Each "Yes" share on a question like *"Will X happen by December 31?"* is matched
 
 ## Data shape
 
-I collect data through Polymarket's public APIs: resolved markets, plus each market's cached price history.
+I collected data through Polymarket's public APIs: resolved markets, plus each market's cached price history.
 
-I filter for clean Yes/No markets with a clear resolution and at least $10k of volume, partly for fun and partly because they are easier to analyze. These include multiple-choice markets where only one option can win, which Polymarket calls *negative risk* (for example, "Who will win the election?" split into one Yes/No market per candidate).
+I filtered for clean Yes/No markets with a clear resolution and at least $10k of volume, partly for fun and partly because they are easier to analyze. These include multiple-choice markets where only one option can win, which Polymarket calls *negative risk* (for example, "Who will win the election?" split into one Yes/No market per candidate).
 
 **Features, as of a cutoff.** I cut every price history off 7 days before the market closes, and describe the market using only what was known at that moment:
 
 | Feature | What it measures | Example |
-|---|---|---|
+|---|---|---:|
 | `price_now` | Last price at or before the cutoff | 0.62 |
 | `change_1d` | Price now minus price 1 day earlier | +0.03 |
 | `change_7d` | Price now minus price 7 days earlier | −0.10 |
@@ -35,7 +37,7 @@ I filter for clean Yes/No markets with a clear resolution and at least $10k of v
 | `q_len` | Number of characters in the question | 54 |
 | `q_has_number` | 1 if the question contains a digit (a date, a price) | 1 |
 
-### Model
+## Model
 
 I started with a simple logistic regression pipeline: fill in missing values, scale the features, fit.
 
@@ -87,7 +89,7 @@ Next up are random forests and gradient boosting.
 With `MAX_MARKETS = 2_000`, logistic regression didn't need much data to train a simple model to start. After cleaning, I had 1,393 markets, of which 839 had enough price history to use: 671 for training and the newest 168 for testing.
 
 | Model | Accuracy | AUC | Log loss | Brier |
-|---|---|---|---|---|
+|---|---:|---:|---:|---:|
 | Base rate | 0.827 | 0.500 | 0.4763 | 0.1484 |
 | Market price | 0.881 | 0.914 | 0.2551 | 0.0809 |
 | Logistic regression | 0.893 | 0.883 | 0.2920 | 0.0864 |
@@ -97,9 +99,11 @@ Only 17% of test markets resolved Yes, so always guessing No is already 82.7% ac
 `log_volume` is slightly leaky: it counts volume over the whole lifetime of a market, including the 7-day window after the cutoff. I removed the feature and reran the model. This didn't change it much:
 
 | | AUC | Log loss | Brier |
-|---|---|---|---|
+|---|---:|---:|---:|
 | With `log_volume` | 0.883 | 0.2920 | 0.0864 |
 | Without it | 0.881 | 0.2919 | 0.0863 |
+
+Market price beat logistic regression on Brier score (0.081 vs 0.086), with 671 markets of training data and 168 test markets.
 
 ## Next
 
