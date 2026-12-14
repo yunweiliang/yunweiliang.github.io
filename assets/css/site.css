@@ -192,7 +192,7 @@ h1 {
 @media (max-width: 40rem) { h1 { font-size: 2rem; } }
 
 .prose h2 { font-size: 1.5rem; margin: 3rem 0 1rem; }
-.prose h3 { font-size: 1.2rem; margin: 2.25rem 0 0.75rem; font-style: italic; }
+.prose h3 { font-size: 1.2rem; margin: 2.25rem 0 0.75rem; }
 .prose h2, .prose h3 { scroll-margin-top: 1.5rem; }
 
 .prose p, .prose ul, .prose ol, .prose blockquote { margin: 0 0 1.4em; }
@@ -440,7 +440,7 @@ html { scroll-behavior: smooth; }
 .project-main { flex: 999 1 32rem; min-width: 0; }
 .project-main h2 {
   margin: 0 0 0.75rem; font-size: 2.25rem; line-height: 1.1;
-  font-weight: 400; font-style: italic;
+  font-weight: 400;
 }
 .project-main h2 a { color: var(--text); text-decoration: none; }
 .project-main h2 a:hover { color: var(--accent); }
