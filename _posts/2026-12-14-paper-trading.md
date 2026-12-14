@@ -7,7 +7,7 @@ toc: false
 
 Modeling binary prediction market results and judging whether the crowd-sourced market price is a hard baseline to beat.
 
-**GitHub:** [github.com/yunweiliang/paper_trading](https://github.com/yunweiliang/paper_trading)
+GitHub: [github.com/yunweiliang/paper_trading](https://github.com/yunweiliang/paper_trading)
 
 Standing seven days before a market closes, I want to see if I can beat the crowd-sourced market price. Polymarket is lightly regulated and accepts small bets, so a significant portion of the people using it bet on feeling. That could make it easier to beat than a stock market, where most of the trading is done by professionals.
 
