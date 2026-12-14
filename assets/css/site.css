@@ -192,7 +192,7 @@ h1 {
 @media (max-width: 40rem) { h1 { font-size: 2rem; } }
 
 .prose h2 { font-size: 1.5rem; margin: 3rem 0 1rem; }
-.prose h3 { font-size: 1.2rem; margin: 2.25rem 0 0.75rem; font-style: italic; }
+.prose h3 { font-size: 1.2rem; margin: 2.25rem 0 0.75rem; }
 .prose h2, .prose h3 { scroll-margin-top: 1.5rem; }
 
 .prose p, .prose ul, .prose ol, .prose blockquote { margin: 0 0 1.4em; }
@@ -212,7 +212,6 @@ pre { overflow-x: auto; padding: 1rem; background: var(--notice-bg); border-radi
 .subtitle {
   margin: 0 0 1rem;
   font-size: 1.25rem;
-  font-style: italic;
   color: var(--muted);
   line-height: 1.45;
 }
@@ -293,14 +292,8 @@ pre { overflow-x: auto; padding: 1rem; background: var(--notice-bg); border-radi
 .entry-body > :last-child { margin-bottom: 0; }
 
 @media (min-width: 56rem) {
-  /* Entries run wider than the column, evenly on both sides, up to 5rem each, when the screen has
-     room for that plus the day label in the margin. */
-  .entry {
-    padding-left: 0;
-    --widen: min(5rem, max(0rem, (100vw - 62rem) / 2));
-    margin-left: calc(-1 * var(--widen));
-    margin-right: calc(-1 * var(--widen));
-  }
+  /* Entries keep the column width; the day label sits in the margin. */
+  .entry { padding-left: 0; }
   .entry::before { left: calc(var(--dot) / 2 - 1px - var(--rail)); }
   .entry::after { left: calc(-1 * var(--rail)); }
   .entry-day {
@@ -430,26 +423,22 @@ a.footnote {
 html { scroll-behavior: smooth; }
 
 /* ---------- Projects (home page) ---------- */
-/* Main text on the left, date, tools and links in a slim margin column. */
-.projects {
-  position: relative; left: 50%; transform: translateX(-50%);
-  width: min(60rem, calc(100vw - 2.5rem));
-  margin: 4rem 0 6rem;
-}
-.project { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; margin-bottom: 5rem; }
-.project-main { flex: 999 1 32rem; min-width: 0; }
+/* One column, the same width as the essay pages. */
+.projects { margin: 3rem 0 5rem; }
+.project { padding-top: 2rem; margin-bottom: 2.5rem; border-top: 1px solid var(--faint); }
+.project:first-child { border-top: 0; padding-top: 0; }
 .project-main h2 {
-  margin: 0 0 0.75rem; font-size: 2.25rem; line-height: 1.1;
-  font-weight: 400; font-style: italic;
+  margin: 0 0 0.6rem; font-size: 1.875rem; line-height: 1.15;
+  font-weight: 400;
 }
 .project-main h2 a { color: var(--text); text-decoration: none; }
 .project-main h2 a:hover { color: var(--accent); }
 .project-main p { margin: 0; }
 .project-notes {
-  flex: 1 1 13rem; padding-top: 0.6rem; border-top: 1px solid var(--accent);
-  font-family: var(--serif); font-size: 0.8125rem; line-height: 1.6; color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.75rem;
+  font-family: var(--serif); font-size: 0.9375rem; line-height: 1.6; color: var(--muted);
 }
-.project-notes p { margin: 0 0 0.4rem; }
+.project-notes p { margin: 0; }
 .project-notes .project-date { color: var(--text); }
 
 /* ---------- Tables ---------- */
@@ -466,5 +455,3 @@ html { scroll-behavior: smooth; }
 .essay-date { margin: 0; color: var(--muted); }
 
 /* Wide pages (the home page): top bar, content and footer share one 60rem column. */
-.wide .site-header, .wide main, .wide .site-footer { max-width: calc(60rem + 2.5rem); }
-.wide .projects { position: static; transform: none; width: auto; }
