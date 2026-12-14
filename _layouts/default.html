@@ -3,7 +3,7 @@
 <head>
 {%- include head.html %}
 </head>
-<body>
+<body{% if page.wide %} class="wide"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
   {%- include header.html %}
   <main id="main" class="{{ page.main_class | default: 'page' }}">
