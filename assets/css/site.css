@@ -51,14 +51,14 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--serif);
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
   line-height: 1.7;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 @media (max-width: 40rem) {
-  body { font-size: 1.0625rem; line-height: 1.65; }
+  body { font-size: 1rem; line-height: 1.65; }
 }
 
 a {
@@ -461,3 +461,6 @@ html { scroll-behavior: smooth; }
 .prose th, .prose td { border: 1px solid color-mix(in srgb, var(--muted) 40%, transparent); padding: 0.5rem 0.75rem; vertical-align: top; }
 .prose th { text-align: left; font-weight: 600; background: var(--notice-bg); }
 .prose td[style*="right"], .prose th[style*="right"] { font-variant-numeric: tabular-nums; }
+
+/* Essay date: under the title, in the body serif. */
+.essay-date { margin: 0; color: var(--muted); }
