@@ -2,18 +2,29 @@
 layout: default
 ---
 <section class="home">
-  <section class="prose projects" id="projects" style="margin-bottom: 4rem">
-    <h2>Projects</h2>
-    <p><strong><a href="{{ '/essays/paper-trading/' | relative_url }}">Paper Trading on Polymarket</a></strong> · Dec 2026<br>
-      Predicting whether Polymarket questions resolve Yes a week before they close, and comparing against the market's own price.<br>
-      <em>Result:</em> Edges the market on accuracy (0.893 vs 0.881), but the market's price is still the better forecast by Brier score (0.081 vs 0.086).<br>
-      Python · pandas · scikit-learn · Streamlit<br>
-      <a href="https://github.com/yunweiliang/paper_trading">Code</a> · <a href="https://github.com/yunweiliang/paper_trading/tree/main/dashboard">Dashboard</a></p>
-    <p><strong><a href="#timshel">Timshel</a></strong> · Oct 2026<br>
-      Using Claude to map East of Eden as a graph of significant events, then asking what would have to change for Cal never to tell Aron about their mother.<br>
-      <em>Result:</em> A 10-event timeline and a non-linear event graph of the plot, built from events the model proposed and I graded by hand.<br>
-      Python · Claude Opus 5.5<br>
-      <a href="https://github.com/yunweiliang/east_of_eden">Code</a></p>
+  <section class="projects" id="projects">
+    <div class="project">
+      <div class="project-main">
+        <h2><a href="{{ '/essays/paper-trading/' | relative_url }}">Paper Trading on Polymarket</a></h2>
+        <p>Standing seven days before a market closes, I want to see if I can beat the crowd-sourced market price. So far my model edges it on accuracy (0.893 vs 0.881), but the market still wins on Brier score (0.081 vs 0.086).</p>
+      </div>
+      <aside class="project-notes">
+        <p class="project-date">December 2026</p>
+        <p>Python, pandas, scikit-learn, Streamlit</p>
+        <p><a href="https://github.com/yunweiliang/paper_trading">Code</a> · <a href="https://github.com/yunweiliang/paper_trading/tree/main/dashboard">Dashboard</a></p>
+      </aside>
+    </div>
+    <div class="project">
+      <div class="project-main">
+        <h2><a href="#timshel">Timshel</a></h2>
+        <p>This exercise examines free will in the context of John Steinbeck's East of Eden. Specifically, Claude and I are inspecting Steinbeck's own biblical Cain: Caleb Trask.</p>
+      </div>
+      <aside class="project-notes">
+        <p class="project-date">October 2026</p>
+        <p>Python, Claude Opus 5.5</p>
+        <p><a href="https://github.com/yunweiliang/east_of_eden">Code</a></p>
+      </aside>
+    </div>
   </section>
 
   <article class="essay" id="timshel">
