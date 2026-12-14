@@ -3,10 +3,10 @@ layout: default
 ---
 <article class="essay">
   <header class="essay-header">
-    <p class="meta">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="essay-date">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
     </p>
-    <h1>{{ page.title | escape }}</h1>
     {%- if page.subtitle %}
     <p class="subtitle">{{ page.subtitle }}</p>
     {%- endif %}
