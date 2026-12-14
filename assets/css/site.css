@@ -464,3 +464,7 @@ html { scroll-behavior: smooth; }
 
 /* Essay date: under the title, in the body serif. */
 .essay-date { margin: 0; color: var(--muted); }
+
+/* Wide pages (the home page): top bar, content and footer share one 60rem column. */
+.wide .site-header, .wide main, .wide .site-footer { max-width: calc(60rem + 2.5rem); }
+.wide .projects { position: static; transform: none; width: auto; }
