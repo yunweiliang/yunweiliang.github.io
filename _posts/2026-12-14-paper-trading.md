@@ -103,7 +103,7 @@ Only 17% of test markets resolved Yes, so always guessing No is already 82.7% ac
 | With `log_volume` | 0.883 | 0.2920 | 0.0864 |
 | Without it | 0.881 | 0.2919 | 0.0863 |
 
-Logistic regression did not beat the market price as a forecast.
+Market price beat logistic regression on Brier score (0.081 vs 0.086), with 671 markets of training data and 168 test markets.
 
 ## Next
 
